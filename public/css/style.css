@@ -1,0 +1,334 @@
+/* ===== Colors (taken from the BMBU logo) & fonts ===== */
+:root {
+  --green-dark: #1a5c0a;
+  --green: #3a7d2c;
+  --green-light: #5fa84f;
+  --green-pale: #cfe8b8;
+  --shadow: #5c5c5c;
+  --paper: #f3eee2;
+  --ink: #2b2b2b;
+  --tape: rgba(229, 220, 186, .85);
+  --chunky: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --hand: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+  --body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink);
+  /* paper texture: two layers of tiny specks */
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(90, 70, 30, .07) 1px, transparent 1.3px),
+    radial-gradient(rgba(90, 70, 30, .05) 1px, transparent 1.3px);
+  background-size: 9px 9px, 17px 17px;
+  background-position: 0 0, 5px 8px;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--green-dark); }
+.hand { font-family: var(--hand); }
+
+/* rotated bits must never cause sideways scrolling */
+/* clip sideways overflow, but leave a 12px margin so focus outlines at the edges aren't cut off */
+.page { width: min(1040px, 92%); margin: 0 auto; overflow-x: hidden; overflow: clip; overflow-clip-margin: 12px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 100;
+  background: var(--green-dark); color: #fff; padding: .5rem 1rem;
+}
+/* offset from the edges so the focus outline isn't cut off */
+.skip-link:focus { left: 8px; top: 8px; }
+
+:focus-visible { outline: 3px dashed var(--green-dark); outline-offset: 4px; }
+
+/* ===== Hand-drawn doodles (inline SVGs) ===== */
+.doodle path, .doodle circle {
+  fill: none; stroke: var(--ink); stroke-width: 3;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.doodle .thin { stroke-width: 2; }
+.doodle .fill-light { fill: var(--green-pale); stroke: none; }
+.doodle .fill-paper { fill: var(--paper); }
+.star path { fill: var(--green-pale); stroke: var(--green); }
+
+@keyframes wiggle {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -5deg; }
+  75% { rotate: 5deg; }
+}
+.doodle:hover { animation: wiggle .5s ease-in-out; }
+
+/* ===== Masking tape (shared) ===== */
+.greeting-note::before, .notebook::before, .sticky::before, .mail-note::before,
+.index-card::before, .index-card::after {
+  content: ""; position: absolute; top: -13px; left: 50%;
+  width: 96px; height: 26px; margin-left: -48px;
+  background: var(--tape);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+  transform: rotate(-3deg);
+  /* ragged torn ends */
+  clip-path: polygon(2% 0, 98% 0, 100% 20%, 96% 40%, 100% 62%, 97% 82%, 99% 100%, 1% 100%, 4% 78%, 0 55%, 3% 34%, 0 14%);
+}
+
+/* ===== Top: brand + paper-tab nav ===== */
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .8rem 1.5rem; padding: 1.4rem 0 .5rem;
+}
+.brand {
+  font-family: var(--chunky); font-size: 1.5rem; text-transform: uppercase;
+  color: var(--green); text-decoration: none; text-shadow: 2px 2px 0 var(--shadow);
+}
+.tabs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.tabs a {
+  display: block; font-family: var(--hand); font-size: 1.45rem; font-weight: 700; line-height: 1.2;
+  color: var(--green-dark); text-decoration: none;
+  background: #fff; padding: .15rem .8rem;
+  box-shadow: 1px 2px 0 rgba(0, 0, 0, .15);
+  transition: transform .15s;
+}
+.tabs li:nth-child(odd) a { transform: rotate(-2deg); }
+.tabs li:nth-child(even) a { transform: rotate(1.5deg); }
+.tabs a:hover { transform: rotate(0) translateY(-2px); background: var(--green-pale); }
+
+/* ===== Hero: collage ===== */
+.hero {
+  display: grid; grid-template-columns: 1.15fr 1fr; align-items: center;
+  gap: 1rem; padding: 3rem 0 2rem;
+}
+.hero-text { position: relative; z-index: 1; }
+
+.greeting-note {
+  position: relative; display: inline-block; margin: 0 0 .8rem;
+  background: #fff; padding: .4rem 1.2rem .2rem;
+  font-family: var(--hand); font-size: 1.9rem; font-weight: 700; color: var(--green-dark);
+  transform: rotate(-4deg); box-shadow: 2px 3px 6px rgba(0, 0, 0, .12);
+}
+.greeting-note::before { width: 60px; margin-left: -30px; top: -11px; }
+
+.hero h1 {
+  font-family: var(--chunky); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(3.4rem, 12vw, 7.2rem); line-height: .95; letter-spacing: -1px;
+  color: var(--green); text-shadow: 5px 5px 0 var(--shadow);
+  margin: 0; transform: rotate(-2deg);
+}
+.tagline { font-weight: 600; font-size: 1.2rem; margin: 1rem 0 1.2rem; }
+.highlight, .marker {
+  /* highlighter-pen stroke */
+  background: linear-gradient(100deg, transparent 1%, var(--green-pale) 3%, var(--green-pale) 96%, transparent 99%);
+  padding: 0 .3em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.hero-links { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 0; }
+.hero-links a {
+  font-family: var(--hand); font-size: 1.7rem; font-weight: 700;
+  text-decoration: underline wavy var(--green-light); text-underline-offset: 6px;
+}
+.hero-links a:hover { color: var(--green); }
+
+.hero-art { position: relative; min-height: 330px; display: grid; place-items: center; }
+
+/* die-cut sticker of the logo */
+.sticker {
+  position: relative; width: min(340px, 86%); aspect-ratio: 5 / 2;
+  background: #fff; border-radius: 26px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 4px 8px 16px rgba(0, 0, 0, .22);
+  transform: rotate(-7deg); transition: transform .2s;
+}
+.sticker:hover { transform: rotate(-3deg) scale(1.04); }
+/* The logo file is square with lots of white space, so zoom in on the letters */
+.sticker img {
+  position: absolute; max-width: none; width: 127%; height: auto;
+  left: -13.5%; top: 50%; transform: translateY(-50.5%);
+}
+.avatar-fallback { display: none; font-size: 4rem; }
+.sticker.no-photo { display: grid; place-items: center; }
+.sticker.no-photo img { display: none; }
+.sticker.no-photo .avatar-fallback { display: block; }
+
+.truck-doodle { position: absolute; width: 170px; right: 2%; bottom: 0; transform: rotate(4deg); }
+.star-1 { position: absolute; width: 42px; left: 8%; top: 6%; }
+
+/* ===== Section headings with a scribbled underline ===== */
+.section { position: relative; padding: 3.5rem 0; }
+.scribble-title {
+  position: relative; display: inline-block; margin: 0 0 1.8rem;
+  font-family: var(--chunky); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.1;
+  color: var(--green); text-shadow: 3px 3px 0 var(--shadow);
+}
+.scribble-title::after {
+  content: ""; position: absolute; left: -4px; right: -10px; bottom: -18px; height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath d='M3 12 C 40 5, 85 16, 125 9 S 180 7, 197 11 M14 17 C 60 12, 125 19, 186 14' fill='none' stroke='%235fa84f' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+  background-size: 100% 100%;
+}
+.intro { max-width: 600px; margin: 0 0 2rem; }
+
+/* ===== About: lined notebook page ===== */
+.notebook {
+  position: relative; max-width: 680px; margin-left: 3%;
+  padding: 32px 1.6rem 1.5rem 64px; line-height: 32px;
+  background-color: #fffef9;
+  background-image:
+    linear-gradient(90deg, transparent 44px, #9cc98d 44px, #9cc98d 46px, transparent 46px),
+    repeating-linear-gradient(transparent 0 31px, #c9dbe8 31px 32px);
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, .06), 0 8px 20px rgba(0, 0, 0, .08);
+  transform: rotate(-.6deg);
+}
+.notebook p { margin: 0 0 32px; }
+.notebook .label { margin: 0; font-size: 1.75rem; font-weight: 700; color: var(--green-dark); }
+.checklist {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 0 1.6rem;
+}
+.checklist li { font-family: var(--hand); font-size: 1.6rem; font-weight: 500; }
+.checklist li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+/* ===== What I make: taped sticky notes ===== */
+.notes { position: relative; display: flex; flex-wrap: wrap; gap: 2.5rem; padding-left: 8%; }
+.sticky {
+  position: relative; width: 260px; min-height: 210px;
+  padding: 2.2rem 1.4rem 1.4rem;
+  box-shadow: 3px 6px 12px rgba(0, 0, 0, .15);
+  transition: transform .2s;
+}
+.sticky-1 { background: #d9ecc9; transform: rotate(-2.5deg); }
+.sticky-2 { background: #eef5d6; transform: rotate(1.8deg); margin-top: 2.5rem; }
+.sticky:hover { transform: rotate(0) translateY(-4px); }
+.sticky h3 {
+  font-family: var(--hand); font-size: 2.2rem; font-weight: 700; line-height: 1;
+  color: var(--green-dark); margin: 0 0 .5rem;
+}
+.sticky p { margin: 0; }
+.star-2 { position: absolute; width: 48px; right: 12%; top: 0; }
+
+/* ===== Insanux: index card on grid paper ===== */
+.insanux { display: flex; justify-content: flex-end; }
+.index-card {
+  position: relative; max-width: 620px; margin-right: 4%;
+  padding: 2.4rem 2rem 2rem;
+  background-color: #fff;
+  background-image:
+    linear-gradient(#e3ecf3 1px, transparent 1px),
+    linear-gradient(90deg, #e3ecf3 1px, transparent 1px);
+  background-size: 22px 22px;
+  box-shadow: 3px 6px 14px rgba(0, 0, 0, .12);
+  transform: rotate(1deg);
+}
+.index-card::before { left: -14px; top: 4px; margin: 0; width: 80px; transform: rotate(-38deg); }
+.index-card::after { left: auto; right: -14px; top: 4px; margin: 0; width: 80px; transform: rotate(38deg); }
+.index-card p { margin: 0 0 1.5rem; }
+
+/* hand-drawn button: wobbly border-radius */
+.sketch-btn {
+  display: inline-block; padding: .25rem 1.4rem;
+  font-family: var(--hand); font-size: 1.8rem; font-weight: 700;
+  color: var(--green-dark); background: var(--green-pale); text-decoration: none;
+  border: 3px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .15s, box-shadow .15s;
+}
+.sketch-btn:hover { transform: translate(-1px, -2px) rotate(-1deg); box-shadow: 5px 5px 0 var(--ink); }
+
+/* ===== Contact: ticket stub ===== */
+.contact-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; padding-left: 4%; }
+.ticket {
+  display: inline-block; text-decoration: none;
+  transform: rotate(-2deg);
+  filter: drop-shadow(4px 5px 0 var(--shadow));
+  transition: transform .15s;
+}
+.ticket:hover { transform: rotate(0) translateY(-3px); }
+.ticket-body {
+  display: flex; align-items: stretch;
+  padding-left: 1.6rem;
+  background: var(--green); color: #fff;
+  font-family: var(--chunky); font-size: 1.8rem; text-transform: uppercase;
+  /* notches cut into the top and bottom at the perforation */
+  -webkit-mask:
+    radial-gradient(circle at calc(100% - 66px) 0, transparent 11px, #000 11.5px) top / 100% 51% no-repeat,
+    radial-gradient(circle at calc(100% - 66px) 100%, transparent 11px, #000 11.5px) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle at calc(100% - 66px) 0, transparent 11px, #000 11.5px) top / 100% 51% no-repeat,
+    radial-gradient(circle at calc(100% - 66px) 100%, transparent 11px, #000 11.5px) bottom / 100% 51% no-repeat;
+}
+.ticket-body svg { width: 40px; height: 40px; align-self: center; margin: 1.2rem .9rem 1.2rem 0; }
+.ticket-body > span:not(.stub) { align-self: center; padding-right: 1.4rem; }
+.stub {
+  display: grid; place-items: center; width: 66px;
+  border-left: 3px dashed rgba(255, 255, 255, .7);
+  font-family: var(--body); font-size: 1.6rem;
+}
+
+.add-me { display: flex; flex-direction: column; align-items: flex-end; margin-top: -3rem; }
+.add-me .hand {
+  font-size: 2.1rem; font-weight: 700; color: var(--green-dark);
+  transform: rotate(-6deg); margin-right: -.5rem;
+}
+/* taped paper note with the email link */
+.mail-note {
+  position: relative; display: inline-block; max-width: 100%;
+  margin: 2.4rem 0 0 6%; padding: 1.1rem 1.4rem .9rem;
+  background: #fff; box-shadow: 2px 4px 10px rgba(0, 0, 0, .12);
+  transform: rotate(1.5deg);
+}
+.mail-note::before { width: 70px; margin-left: -35px; }
+.mail-note .hand { display: block; font-size: 1.6rem; font-weight: 700; line-height: 1; color: var(--green-dark); }
+.mail-note a {
+  font-weight: 600; font-size: 1.15rem; overflow-wrap: anywhere;
+  text-decoration: underline wavy var(--green-light); text-underline-offset: 5px;
+}
+.mail-note a:hover { color: var(--green); }
+
+.arrow { width: 110px; transform: scaleX(1); }
+
+/* ===== Footer ===== */
+.footer { text-align: center; padding: 2.5rem 0 3rem; color: #4a4a4a; }
+.footer::before {
+  content: ""; display: block; height: 14px; margin-bottom: 1.5rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C 60 3, 120 11, 200 6 S 330 4, 398 8' fill='none' stroke='%232b2b2b' stroke-width='2' stroke-linecap='round' stroke-dasharray='14 10'/%3E%3C/svg%3E") no-repeat;
+  background-size: 100% 100%;
+}
+.footer-truck { display: block; width: 90px; margin: 0 auto .6rem; }
+.footer p { margin: 0; }
+.footer .hand { font-size: 1.5rem; color: var(--green-dark); font-weight: 700; }
+
+/* ===== Mobile ===== */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-top: 2rem; }
+  .hero-art { min-height: 230px; }
+  .truck-doodle { width: 120px; }
+  .notebook { margin-left: 0; padding: 32px 1rem 1.2rem 50px; }
+  .notebook {
+    background-image:
+      linear-gradient(90deg, transparent 34px, #9cc98d 34px, #9cc98d 36px, transparent 36px),
+      repeating-linear-gradient(transparent 0 31px, #c9dbe8 31px 32px);
+  }
+  .notes { padding-left: 0; justify-content: center; gap: 2.2rem; }
+  .sticky { width: min(280px, 100%); }
+  .sticky-2 { margin-top: 0; }
+  .star-2 { right: 0; top: -10px; width: 38px; }
+  .insanux { justify-content: flex-start; }
+  .index-card { margin-right: 0; padding: 2.2rem 1.3rem 1.6rem; }
+  .contact-links { padding-left: 0; }
+  .mail-note { margin-left: .5rem; }
+}
+@media (max-width: 560px) {
+  /* put the "add me!" note above the ticket so the arrow points down at it */
+  .add-me { order: -1; margin: 0 1rem -1rem auto; }
+  .add-me .hand { margin-right: 0; }
+  .ticket-body { font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

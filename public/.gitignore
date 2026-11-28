@@ -1,0 +1,8 @@
+# Not part of the website
+_screens/
+uploads/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
