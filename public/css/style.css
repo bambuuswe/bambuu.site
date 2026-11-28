@@ -192,7 +192,8 @@ a { color: var(--green-dark); }
 .checklist li::before { content: "✓ "; color: var(--green); font-weight: 700; }
 
 /* ===== What I make: taped sticky notes ===== */
-.notes { position: relative; display: flex; flex-wrap: wrap; gap: 2.5rem; padding-left: 8%; }
+/* max-width keeps the four notes in a staggered 2x2 on desktop */
+.notes { position: relative; display: flex; flex-wrap: wrap; gap: 2.5rem; padding-left: 8%; max-width: 760px; }
 .sticky {
   position: relative; width: 260px; min-height: 210px;
   padding: 2.2rem 1.4rem 1.4rem;
@@ -201,13 +202,15 @@ a { color: var(--green-dark); }
 }
 .sticky-1 { background: #d9ecc9; transform: rotate(-2.5deg); }
 .sticky-2 { background: #eef5d6; transform: rotate(1.8deg); margin-top: 2.5rem; }
+.sticky-3 { background: #e4ebe0; transform: rotate(1.2deg); margin-left: 3rem; }
+.sticky-4 { background: #dcefd3; transform: rotate(-1.6deg); margin-top: 1.2rem; }
 .sticky:hover { transform: rotate(0) translateY(-4px); }
 .sticky h3 {
   font-family: var(--hand); font-size: 2.2rem; font-weight: 700; line-height: 1;
   color: var(--green-dark); margin: 0 0 .5rem;
 }
 .sticky p { margin: 0; }
-.star-2 { position: absolute; width: 48px; right: 12%; top: 0; }
+.star-2 { position: absolute; width: 48px; right: 0; top: 0; }
 
 /* ===== Insanux: index card on grid paper ===== */
 .insanux { display: flex; justify-content: flex-end; }
@@ -314,7 +317,8 @@ a { color: var(--green-dark); }
   }
   .notes { padding-left: 0; justify-content: center; gap: 2.2rem; }
   .sticky { width: min(280px, 100%); }
-  .sticky-2 { margin-top: 0; }
+  .sticky-2, .sticky-4 { margin-top: 0; }
+  .sticky-3 { margin-left: 0; }
   .star-2 { right: 0; top: -10px; width: 38px; }
   .insanux { justify-content: flex-start; }
   .index-card { margin-right: 0; padding: 2.2rem 1.3rem 1.6rem; }
